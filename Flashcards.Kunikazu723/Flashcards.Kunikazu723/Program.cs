@@ -22,7 +22,7 @@ var flashcardsDao = new FlashcardsDao(connectionString);
 var studySessionsDao = new StudySessionsDao(connectionString);
 var reportsDao = new ReportsDao(connectionString);
 
-var databaseSeeder = new Seeder(stacksDao, flashcardsDao);
+var databaseSeeder = new Seeder(stacksDao, flashcardsDao, studySessionsDao);
 
 databaseSeeder.SeedIfEmpty(config["SeedDatabase"]?.ToLower() == "true");
 

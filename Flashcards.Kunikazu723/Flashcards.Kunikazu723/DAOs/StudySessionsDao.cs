@@ -29,6 +29,17 @@ namespace Flashcards.Kunikazu723.DAOs
             return connection.ExecuteScalar<int>(sql, studySession);
         }
 
+        public int InsertMany(List<StudySession> studySessions)
+        {
+            var sql = "INSERT INTO StudySessions (StackId, Score, CreatedAt) OUTPUT INSERTED.Id VALUES (@StackId, @Score, @CreatedAt)";
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            using var transaction = conn.BeginTransaction();
+            int affectedRows = conn.Execute(sql, studySessions, transaction);
+            transaction.Commit();
+            return affectedRows;
+        }
+
         public List<StudySessionDto> GetAllDtos()
         {
             var sql = "SELECT s.Name AS StackName, ss.Id, ss.CreatedAt, ss.Score FROM StudySessions AS ss JOIN Stacks AS s ON s.Id = ss.StackId";

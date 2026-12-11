@@ -1,5 +1,6 @@
 ﻿using Flashcards.Kunikazu723.DAOs;
 using Flashcards.Kunikazu723.Models;
+using System.Diagnostics;
 using System.Security.Cryptography;
 
 namespace Flashcards.Kunikazu723.DataSeeders
@@ -8,10 +9,12 @@ namespace Flashcards.Kunikazu723.DataSeeders
     {
         private readonly StacksDao _stacksDao;
         private readonly FlashcardsDao _flashcardsDao;
-        public Seeder(StacksDao stacksDao, FlashcardsDao flashcardsDao)
+        private readonly StudySessionsDao _studySessionsDao;
+        public Seeder(StacksDao stacksDao, FlashcardsDao flashcardsDao, StudySessionsDao studySessionDao)
         {
             _stacksDao = stacksDao;
             _flashcardsDao = flashcardsDao;
+            _studySessionsDao = studySessionDao;
         }
         private IReadOnlyDictionary<string, (string Front, string Back)[]> stacksWithFlashcards = new Dictionary<string, (string Front, string Back)[]>()
         {
@@ -64,20 +67,54 @@ namespace Flashcards.Kunikazu723.DataSeeders
             foreach (string stackName in stackNames)
             {
                 int insertedStackId = _stacksDao.InsertItem(new Stack { Name = stackName });
-
-                List<Flashcard> flashcardsToInsert = [];
-                foreach ((string FlashcardFront, string FlashcardBack) in stacksWithFlashcards[stackName])
-                {
-                    flashcardsToInsert.Add(new Flashcard
-                    {
-                        Front = FlashcardFront,
-                        Back = FlashcardBack,
-                        StackId = insertedStackId
-                    });
-                }
+                var flashcardsToInsert = GenerateFlashcards(insertedStackId, stackName);
                 int flashcardsRowsAffected = _flashcardsDao.InsertMany(flashcardsToInsert);
             }
+
+            var studySessionsToInsert = GenerateStudySessions();
+            _studySessionsDao .InsertMany(studySessionsToInsert);
             return;
+        }
+
+        private List<StudySession> GenerateStudySessions()
+        {
+            var stacks = _stacksDao.GetAllItems();
+            var startDate = new DateTime(2023, 12, 01);
+            var rng = new Random();
+            var studySessions = new List<StudySession>();
+            for (int i = 0; i < 100; i++)
+            {
+                var nextDate = startDate.AddDays(rng.Next(30));
+                if (nextDate.Year > 2026)
+                {
+                    nextDate = nextDate.AddYears(2026 - nextDate.Year);
+                }
+                var studySession = new StudySession()
+                {
+                    Score = rng.Next(101),
+                    StackId = stacks[rng.Next(stacks.Count)].Id,
+                    CreatedAt = nextDate,
+                };
+                startDate = nextDate;
+
+                studySessions.Add(studySession);
+            }
+            return studySessions;
+        }
+
+        private List<Flashcard> GenerateFlashcards(int insertedStackId, string stackName)
+        {
+            List<Flashcard> flashcardsToInsert = [];
+            foreach ((string FlashcardFront, string FlashcardBack) in stacksWithFlashcards[stackName])
+            {
+                flashcardsToInsert.Add(new Flashcard
+                {
+                    Front = FlashcardFront,
+                    Back = FlashcardBack,
+                    StackId = insertedStackId
+                });
+            }
+            return flashcardsToInsert;
         }
     }
 }
