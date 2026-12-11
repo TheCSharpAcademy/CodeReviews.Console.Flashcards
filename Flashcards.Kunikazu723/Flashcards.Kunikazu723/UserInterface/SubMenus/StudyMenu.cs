@@ -110,7 +110,7 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
                 });
 
             AnsiConsole.MarkupLine($"[bold yellow]Correct[/] -> [bold blue]{correctAnswers}[/] out of [bold blue]{shuffledFlashcards.Count}[/]");
-            AnsiConsole.MarkupLine($"[bold yellow]Final Score -> {finalScore}/10[/]");
+            AnsiConsole.MarkupLine($"[bold yellow]Final Score -> {finalScore}%[/]");
             if (correctAnswers == totalQuestions)
             {
                 DisplayMessage("You Aced it! Congratulations!", SucessStyle);
@@ -124,7 +124,7 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 
         public decimal CalculateFinalScore(int correctAnswers, int allAnswers)
         {
-            return decimal.Round(((decimal)correctAnswers / allAnswers) * 10, 2, MidpointRounding.AwayFromZero);
+            return decimal.Round(((decimal)correctAnswers / allAnswers) * 100, 2, MidpointRounding.AwayFromZero);
         }
 
         public void DisplayHistory()
