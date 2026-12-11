@@ -48,18 +48,18 @@ namespace Flashcards.Kunikazu723.DAOs
         public List<MonthlyAggregatorReportDto> GetAvgScorePerMonthPerStackReport(int selectedYear)
         {
             var sql = @"SELECT StackName, 
-                        ISNULL([1], 0)AS Jan, 
-                        ISNULL([2], 0)AS Feb, 
-                        ISNULL([3], 0)AS Mar, 
-                        ISNULL([4], 0)AS Apr, 
-                        ISNULL([5], 0)AS May, 
-                        ISNULL([6], 0)AS Jun, 
-                        ISNULL([7], 0)AS Jul, 
-                        ISNULL([8], 0)AS Aug, 
-                        ISNULL([9], 0)AS Sep, 
-                        ISNULL([10], 0) AS Oct, 
-                        ISNULL([11], 0) AS Nov, 
-                        ISNULL([12], 0) AS [Dec]
+                        CAST(ISNULL([1], 0) AS DECIMAL(5,2)) AS Jan, 
+                        CAST(ISNULL([2], 0) AS DECIMAL(5,2)) AS Feb, 
+                        CAST(ISNULL([3], 0) AS DECIMAL(5,2)) AS Mar, 
+                        CAST(ISNULL([4], 0) AS DECIMAL(5,2)) AS Apr, 
+                        CAST(ISNULL([5], 0) AS DECIMAL(5,2)) AS May, 
+                        CAST(ISNULL([6], 0) AS DECIMAL(5,2)) AS Jun, 
+                        CAST(ISNULL([7], 0) AS DECIMAL(5,2)) AS Jul, 
+                        CAST(ISNULL([8], 0) AS DECIMAL(5,2)) AS Aug, 
+                        CAST(ISNULL([9], 0) AS DECIMAL(5,2)) AS Sep, 
+                        CAST(ISNULL([10], 0) AS DECIMAL(5,2)) AS Oct, 
+                        CAST(ISNULL([11], 0) AS DECIMAL(5,2)) AS Nov, 
+                        CAST(ISNULL([12], 0) AS DECIMAL(5,2)) AS [Dec]
                         FROM (
 	                        SELECT 
 		                        Stacks.Name AS StackName,
