@@ -104,6 +104,8 @@ Flashcards TUI is a simple flashcards application with a Text-Based User Interfa
 
 ### Installation
 
+> [!CAUTION]
+> Remember to rename appsettings.example.json to appsettings.json, otherwise the app will crash
 
 1. Clone the repo
    ```sh
@@ -119,8 +121,7 @@ Flashcards TUI is a simple flashcards application with a Text-Based User Interfa
     }
    ```
    By defult it uses MSSQLLocalDb instance, feel free to change it into anohter instance
-   > [!CAUTION]
-   > Remember to rename appsettings.example.json to appsettings.json, otherwise the app will crash
+
 3. Restore external dependencies
    ```sh
    dotnet restore
