@@ -1,23 +1,4 @@
-<!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
 <a id="readme-top"></a>
-<!--
-*** Thanks for checking out the Best-README-Template. If you have a suggestion
-*** that would make this better, please fork the repo and create a pull request
-*** or simply open an issue with the tag "enhancement".
-*** Don't forget to give the project a star!
-*** Thanks again! Now go create something AMAZING! :D
--->
-
-
-
-<!-- PROJECT SHIELDS -->
-<!--
-*** I'm using markdown "reference style" links for readability.
-*** Reference links are enclosed in brackets [ ] instead of parentheses ( ).
-*** See the bottom of this document for the declaration of the reference variables
-*** for contributors-url, forks-url, etc. This is an optional, concise syntax you may use.
-*** https://www.markdownguide.org/basic-syntax/#reference-style-links
--->
 
 <!-- PROJECT LOGO -->
 <br />
@@ -33,8 +14,6 @@
     <br />
   </p>
 </div>
-
-
 
 <!-- TABLE OF CONTENTS -->
 <details>
@@ -140,6 +119,36 @@ Navigation should be intuitive, with each dedicated area sepparated, highliting 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+## Architectural Choices
+
+Most choices revolve around the User Interface since the database and data access is pretty standard. 
+
+### User Interface
+
+User Interface was built using [Spectre.Console Library][Spectre-url]. Tables, colors, prompts and all were built using this package, without it the project would take way longer to be finished or it would be very ugly. 
+
+Instead of a procedural line by line user interface, I opted to make thing a little bit more dynamic by simulating screen changes (From menu to sub-menus instead of just writing below the sub-menu, the console is cleared and the sub-menu is displayed). This produces less cognitive overload from screen polution by displaying only what the user chooses to manage in a previous menu.
+
+### Data Access Layer
+
+All data is accessed through Data Access Objects before being passed down to the User Interface. By making use of DAOs, fixing an error or updating how data should be handled is easier since all of its access is clearly defined in specialized objects.
+
+Access of joined data is done with [Data Transfer Objects](https://en.wikipedia.org/wiki/Data_transfer_object).
+
+
+### Database
+
+All Flashcards must be linked to a Stack, the same goes to Study Sessions. This produces a one-to-many relationship with Stacks to Flashcards and Stacks to Study Sessions. Again, when data presentatino requires more information than one single table provides, DTOs are used to pass this information to the UI layer.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Reflection on the development experience
+
+Honestly, this was a very difficult project. At first I thought this wasn't going to take as long as it did take. The struggle started with installing SQL Server, then choosing which edition, then handling all the minor differences from SQLite, but that was the fun bit. What was not fun for me was spending a long time building the User Interface but I guess that's on me for being such a perfectionist. I could've just made a simple crude terminal UI but I chose to make a dynamic interface with selection prompts, tables and stuff. 
+
+What took me by surprise was the sheer amount of things I don't yet know/understand, from handling generic types to pivoting a table in SQL Server (I still don't quite fully understand the syntax and inner workings but I managed to do it by banging my head against the wall for a time). Also the tiny differences, data types of SQL Server overwhelmed me at the start of development, but later I not only learned them but appreciated their free, out of the box, functionalites (datetime2 and their related functions are a blessing).
+
+What I struggled hard and still struggle is knowing what is the proper way of setting up the database (Why localdb? Should I learn docker to set up sql server containers? Should I read from sql files? If so where and how should I store them in the app? Should I use MSSQLLocalDB instance that came with my installation of sql server?). I have many questions, many doubts that arose from building this seemingly simple flashcards application, but I guess they will be answered with time, patience and persistence.
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
@@ -173,3 +182,4 @@ Navigation should be intuitive, with each dedicated area sepparated, highliting 
 [Bootstrap-url]: https://getbootstrap.com
 [JQuery.com]: https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white
 [JQuery-url]: https://jquery.com 
+[Spectre-url] : https://spectreconsole.net/
